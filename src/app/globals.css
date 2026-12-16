@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #fbfbf9;
+  --bg-surface: #ffffff;
+  --bg-muted: #f4f4f0;
+  --border-hairline: #e5e5e0;
+  --border-strong: #d4d3cc;
+  --ink-primary: #141413;
+  --ink-secondary: #575652;
+  --ink-muted: #8a8882;
+  --accent-blue: #1d4ed8;
+  --accent-blue-soft: #eff6ff;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Custom subtle range slider */
+input[type="range"] {
+  accent-color: var(--accent-blue);
+}
