@@ -143,11 +143,17 @@ export function ProjectArchitect() {
     monthlyOpsHoursSaved: 200,
   });
 
-  const [serverBlueprint, setServerBlueprint] = useState<BlueprintResult | null>(null);
-  const blueprint = useMemo(
-    () => serverBlueprint ?? generateArchitectureBlueprint(input),
-    [serverBlueprint, input]
-  );
+  const [serverSync, setServerSync] = useState<{
+    key: string;
+    blueprint: BlueprintResult;
+  } | null>(null);
+  const inputKey = useMemo(() => JSON.stringify(input), [input]);
+  const blueprint = useMemo(() => {
+    if (serverSync && serverSync.key === inputKey) {
+      return serverSync.blueprint;
+    }
+    return generateArchitectureBlueprint(input);
+  }, [serverSync, inputKey, input]);
 
   const [copied, setCopied] = useState(false);
   const [showSubmitForm, setShowSubmitForm] = useState(false);
@@ -174,7 +180,7 @@ export function ProjectArchitect() {
         });
         if (res.ok) {
           const data = (await res.json()) as { blueprint: BlueprintResult };
-          setServerBlueprint(data.blueprint);
+          setServerSync({ key: inputKey, blueprint: data.blueprint });
         }
       } catch {
         // Local memoized preview remains active on abort/transient failure
@@ -185,7 +191,7 @@ export function ProjectArchitect() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [input]);
+  }, [input, inputKey]);
 
   const toggleIntegration = (option: IntegrationOption) => {
     setInput((prev) => {
@@ -218,7 +224,14 @@ export function ProjectArchitect() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setSubmitError(data.error || "Please check your contact and project details.");
+        const fieldErrors = data.details
+          ? Object.values(data.details as Record<string, string[] | undefined>)
+              .flat()
+              .filter(Boolean)
+          : [];
+        setSubmitError(
+          fieldErrors[0] || data.error || "Please check your contact and project details."
+        );
       } else {
         setSubmittedInquiry(data.inquiry as TechnicalInquiry);
         setShowSubmitForm(false);
@@ -475,6 +488,11 @@ export function ProjectArchitect() {
                 placeholder="Describe the workflow you want to automate or product you want to build..."
                 className="mt-2.5 w-full rounded-md border border-[#e5e5e0] bg-[#fbfbf9] p-3 text-sm text-[#141413] placeholder-[#8a8882] focus:border-[#1d4ed8] focus:bg-white focus:outline-none"
               />
+              {input.projectGoal.trim().length < 10 && (
+                <p className="mt-1.5 text-xs text-[#b45309]">
+                  Enter at least 10 characters to describe your project objective.
+                </p>
+              )}
             </div>
           </div>
         </div>
