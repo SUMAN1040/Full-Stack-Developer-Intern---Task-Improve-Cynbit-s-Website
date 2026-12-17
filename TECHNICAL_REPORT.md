@@ -71,4 +71,3 @@ We built the **Cynbit AI Project Architect & Technical Inquiry Hub**, a full-sta
 ### Impact Summary
 - **For Prospective Clients:** Reduces time-to-clarity from days of back-and-forth emails to **<60 seconds** of interactive scoping.
 - **For Cynbit Engineering:** Converts unstructured contact messages into **pre-scoped architectural briefs** with budget, compliance, and integration metadata ready for Sprint 1 planning.
-
